@@ -1,0 +1,52 @@
+{
+  "_comment": "ALL cleaning rules live here. Change only through a controlled change request. Bump config_version on every change.",
+  "config_version": "1.0.0",
+  "record_id_field": "Material_ID",
+  "expected_columns": ["Material_ID", "Description", "Material_Type", "Base_UoM", "Plant", "Shelf_Life_Days", "Created_Date", "Status"],
+
+  "R01_whitespace": {"fields": "ALL"},
+
+  "R02_case": {"upper_fields": ["Material_ID", "Description", "Material_Type", "Plant", "Status"], "_note": "Base_UoM is not here on purpose: rule R04 owns that field."},
+
+  "R03_mandatory": {"fields": ["Material_ID", "Description", "Material_Type", "Base_UoM", "Plant", "Created_Date", "Status"]},
+
+  "R04_uom": {
+    "field": "Base_UoM",
+    "standard_units": ["KG", "G", "MG", "L", "ML", "EA", "BOX", "PAC"],
+    "synonyms": {
+      "KGS": "KG", "KILO": "KG", "KILOGRAM": "KG", "KILOGRAMS": "KG",
+      "GM": "G", "GMS": "G", "GRAM": "G", "GRAMS": "G",
+      "MILLIGRAM": "MG", "MGS": "MG",
+      "LTR": "L", "LT": "L", "LITRE": "L", "LITER": "L", "LITRES": "L",
+      "MLS": "ML", "MILLILITRE": "ML", "MILLILITER": "ML",
+      "PC": "EA", "PCS": "EA", "PIECE": "EA", "PIECES": "EA", "EACH": "EA", "NOS": "EA",
+      "BX": "BOX", "BOXES": "BOX",
+      "PACK": "PAC", "PK": "PAC"
+    }
+  },
+
+  "R05_date": {
+    "fields": ["Created_Date"],
+    "output_format": "%Y-%m-%d",
+    "accepted_input_formats": ["%Y-%m-%d", "%d-%b-%Y", "%Y%m%d"],
+    "_note": "Numeric day/month formats like 03/04/2024 are NOT accepted: they are ambiguous, so they are flagged for a human.",
+    "flag_future_dates": true,
+    "earliest_allowed": "1990-01-01"
+  },
+
+  "R06_duplicate_id": {"field": "Material_ID"},
+
+  "R07_possible_duplicate": {"match_fields": ["Description", "Base_UoM"]},
+
+  "R08_allowed_values": {
+    "Material_Type": ["ROH", "HALB", "FERT", "VERP"],
+    "Plant": ["P100", "P200", "P300"],
+    "Status": ["ACTIVE", "BLOCKED", "OBSOLETE"]
+  },
+
+  "R09_numeric_range": {"Shelf_Life_Days": {"min": 1, "max": 3650, "integer": true, "mandatory": false}},
+
+  "R10_id_format": {"field": "Material_ID", "regex": "^MAT-[0-9]{6}$"},
+
+  "R11_formula_risk": {"start_chars": ["=", "+", "@"]}
+}

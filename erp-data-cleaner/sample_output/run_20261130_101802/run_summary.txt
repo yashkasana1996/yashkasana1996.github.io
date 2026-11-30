@@ -1,0 +1,46 @@
+ERP DATA CLEANER - RUN SUMMARY
+============================================================
+Run ID            : RUN-20261130_101802-f66367e2
+Run by (login)    : root
+Computer          : vm
+Started           : 2026-11-30T10:18:02+00:00
+Finished          : 2026-11-30T10:18:02+00:00
+Tool version      : 1.0.0
+Config file       : /home/user/yashkasana1996.github.io/erp-data-cleaner/config.json
+Config version    : 1.0.0
+Config SHA-256    : d6303cf63de7585ecb71afd7ce2d8c7fee72ad0010609cf9a055d2110abc08e3
+Input file        : /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_input/material_master_dummy.csv
+Input SHA-256     : f66367e252d010115dfaeabc46ce9e6758c5d7292078f23219129dd8184109ba
+Source unchanged  : YES (SHA-256 before = after)
+
+RECONCILIATION
+  Input records      : 33
+  Cleaned records    : 9
+  Exception records  : 24
+  Input = Cleaned + Exceptions : PASS
+
+RULE ACTIVITY (log lines)
+  R00 File structure (row has wrong number of columns)           FIX=0     FLAG=1
+  R01 Whitespace clean-up                                        FIX=5     FLAG=0
+  R02 Standard upper case                                        FIX=9     FLAG=0
+  R03 Mandatory field blank                                      FIX=0     FLAG=7
+  R04 Unit of measure standardisation                            FIX=4     FLAG=1
+  R05 Date validation / standard format                          FIX=2     FLAG=5
+  R06 Duplicate record ID                                        FIX=0     FLAG=4
+  R07 Possible duplicate (same description + UoM, different ID)  FIX=0     FLAG=2
+  R08 Value not in allowed list                                  FIX=0     FLAG=3
+  R09 Numeric value / range                                      FIX=0     FLAG=3
+  R10 Record ID format                                           FIX=0     FLAG=1
+  R11 Formula-risk characters at start of value                  FIX=0     FLAG=1
+
+OUTPUT FILES (read-only) and SHA-256 fingerprints - recompute to prove no later edits
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_101802/cleaned_material_master_dummy.csv
+      SHA-256 90e3d799ba7390b882ec29b720187a9019bc531765351286dcdb89048ec15454
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_101802/exceptions_material_master_dummy.csv
+      SHA-256 b3d7427e86325a56f022e843ed15bdef6a669e08cf04b2ac4d7eec51c75bd5cd
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_101802/change_log_material_master_dummy.csv
+      SHA-256 e2d7814020a2c9ec3dc16f0ba6304597d658ed7227732d5b6f023699972a319d
+
+NEXT STEP: Exceptions must be reviewed and signed off by an authorised reviewer.
+Save a COPY of the exception file, fill in the reviewer columns, then run 'check-review'.
+Nothing may be loaded to the new ERP until check-review reports PASS.
