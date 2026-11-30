@@ -23,3 +23,5 @@
 31,MAT-000029,"R00, R03","[R00] (row): Row has 3 values but header has 8 columns; data may be shifted. Raw row: ['MAT-000029', 'SHORT ROW', 'ROH'] | [R03] Base_UoM: Mandatory field is blank | [R03] Plant: Mandatory field is blank | [R03] Created_Date: Mandatory field is blank | [R03] Status: Mandatory field is blank",MAT-000029,SHORT ROW,ROH,,,,,,,,,,
 33,MAT-000031,R08,"[R08] Status: 'INACTIVE' is not an allowed value. Allowed: ['ACTIVE', 'BLOCKED', 'OBSOLETE']",MAT-000031,CALCIUM CARBONATE,ROH,KG,P100,1095,2023-01-01,INACTIVE,,,,,
 34,MAT-000032,R05,[R05] Created_Date: Date 1985-01-01 is before earliest allowed 1990-01-01,MAT-000032,ZINC OXIDE,ROH,KG,P100,1095,1985-01-01,ACTIVE,,,,,
+35,MAT-000033,R12,"[R12] Description: '#N/A' is an Excel error, not real data. The original value must come from the source.",MAT-000033,#N/A,ROH,KG,P100,1095,2023-01-01,ACTIVE,,,,,
+36,MAT-000034,R01,[R01] Description: Contains invisible control character(s) (shown as <0x..> in Excel outputs). Not removed automatically: it may hide a missing space or corrupted data.,MAT-000034,SODIUMCHLORIDE,ROH,KG,P100,1095,2023-01-01,ACTIVE,,,,,

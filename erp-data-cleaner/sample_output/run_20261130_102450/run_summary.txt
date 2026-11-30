@@ -1,0 +1,59 @@
+ERP DATA CLEANER - RUN SUMMARY
+============================================================
+Run ID            : RUN-20261130_102450-268b322e
+Run by (login)    : root
+Computer          : vm
+Started           : 2026-11-30T10:24:50+00:00
+Finished          : 2026-11-30T10:24:50+00:00
+Tool version      : 1.1.0
+Config file       : /home/user/yashkasana1996.github.io/erp-data-cleaner/config.json
+Config version    : 1.1.0
+Config SHA-256    : e2da52f9b97c42a9d374b4af00957cccb8a9fe80c1bc5d969cb5a435a33dd482
+Input file        : /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_input/material_master_dummy.xlsx
+Input SHA-256     : 268b322ef9b263e3167f07dca9f9540830f1b90499c4e2202dfc044d8da190d6
+Input format      : xlsx  (sheet: 'Materials')
+Output format     : xlsx
+Source unchanged  : YES (SHA-256 before = after)
+
+RECONCILIATION
+  Input records      : 41
+  Cleaned records    : 12
+  Exception records  : 29
+  Input = Cleaned + Exceptions : PASS
+  Empty rows at end of file ignored (not records): 3
+
+RULE ACTIVITY (log lines)
+  R00 File structure (row has wrong number of columns)           FIX=0     FLAG=1
+  R01 Whitespace clean-up / hidden characters                    FIX=5     FLAG=0
+  R02 Standard upper case                                        FIX=9     FLAG=0
+  R03 Mandatory field blank                                      FIX=0     FLAG=7
+  R04 Unit of measure standardisation                            FIX=4     FLAG=1
+  R05 Date validation / standard format                          FIX=2     FLAG=6
+  R06 Duplicate record ID                                        FIX=0     FLAG=4
+  R07 Possible duplicate (same description + UoM, different ID)  FIX=0     FLAG=2
+  R08 Value not in allowed list                                  FIX=0     FLAG=3
+  R09 Numeric value / range                                      FIX=0     FLAG=4
+  R10 Record ID format                                           FIX=0     FLAG=1
+  R11 Formula-risk characters at start of value                  FIX=0     FLAG=2
+  R12 Excel error value (#N/A, #REF! ...)                        FIX=0     FLAG=2
+
+EXCEL CELL TYPES READ (converted to text, no guessing)
+  error cells such as #N/A (flagged by R12): 2
+  formula cells (kept as formula text, flagged by R11): 2
+  number cells: 6
+  real Excel date cells (read as YYYY-MM-DD): 7
+
+WARNINGS - reviewer should be aware
+  ! 1 hidden row(s) were read and processed: [42]
+
+OUTPUT FILES (read-only) and SHA-256 fingerprints - recompute to prove no later edits
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_102450/cleaned_material_master_dummy.xlsx
+      SHA-256 1259c9fd7dbfd35373bb18a5a13a9105911e39e2bc7cde4fcd1f51d39e408e2e
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_102450/exceptions_material_master_dummy.xlsx
+      SHA-256 85ddf8683540e01fcf5d34776618c921921384be593a4e60730690ba0adb86c2
+  /home/user/yashkasana1996.github.io/erp-data-cleaner/sample_output/run_20261130_102450/change_log_material_master_dummy.xlsx
+      SHA-256 9a876c441e73554e9145da25b9900d4ee0f76dc3bc6a3fe6e3313d821b6b18e6
+
+NEXT STEP: Exceptions must be reviewed and signed off by an authorised reviewer.
+Save a COPY of the exception file, fill in the reviewer columns, then run 'check-review'.
+Nothing may be loaded to the new ERP until check-review reports PASS.

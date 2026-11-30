@@ -1,6 +1,6 @@
 {
   "_comment": "ALL cleaning rules live here. Change only through a controlled change request. Bump config_version on every change.",
-  "config_version": "1.0.0",
+  "config_version": "1.1.0",
   "record_id_field": "Material_ID",
   "expected_columns": ["Material_ID", "Description", "Material_Type", "Base_UoM", "Plant", "Shelf_Life_Days", "Created_Date", "Status"],
 
@@ -48,5 +48,7 @@
 
   "R10_id_format": {"field": "Material_ID", "regex": "^MAT-[0-9]{6}$"},
 
-  "R11_formula_risk": {"start_chars": ["=", "+", "@"]}
+  "R11_formula_risk": {"start_chars": ["=", "+", "@"]},
+
+  "R12_excel_error": {"values": ["#N/A", "#VALUE!", "#REF!", "#DIV/0!", "#NUM!", "#NAME?", "#NULL!", "#SPILL!", "#CALC!", "#GETTING_DATA", "#FIELD!", "#BLOCKED!", "#CONNECT!", "#BUSY!", "#UNKNOWN!"]}
 }
